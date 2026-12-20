@@ -3,9 +3,9 @@
 #   external : 「外部サイト」役の静的サイト（http://localhost:18081）
 services:
   app:
-    image: nginx:1.27-alpine
+    image: nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     ports:
-      - "${STG_APP_PORT:-18080}:80"
+      - "127.0.0.1:${STG_APP_PORT:-18080}:80"
     volumes:
       - ./app:/usr/share/nginx/html:ro
     healthcheck:
@@ -14,9 +14,9 @@ services:
       timeout: 2s
       retries: 15
   external:
-    image: nginx:1.27-alpine
+    image: nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     ports:
-      - "${STG_EXTERNAL_PORT:-18081}:80"
+      - "127.0.0.1:${STG_EXTERNAL_PORT:-18081}:80"
     volumes:
       - ./external:/usr/share/nginx/html:ro
     healthcheck:
