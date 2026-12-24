@@ -9,7 +9,7 @@ docker compose build
 docker compose up
 ```
 
-既定ではホストの`127.0.0.1`のみへバインドされ、`DEBUG=False`かつ非rootユーザー上のGunicorn + WhiteNoiseで起動します。ブラウザで <http://localhost:8000/> を開きます。SQLiteデータは`todo_data`名前付きボリュームに保存されます。
+既定ではホストの`127.0.0.1`のみへバインドされ、`DEBUG=False`・非rootユーザー・全Linuxケーパビリティ削除（`cap_drop: [ALL]`）・`no-new-privileges:true`のGunicorn + WhiteNoiseで起動します。ブラウザで <http://localhost:8000/> を開きます。SQLiteデータは`todo_data`名前付きボリュームに保存されます。
 
 ホストの8000番ポートが使用中の場合は、`TODO_PORT`で公開ポートを変更できます。コンテナ内部のポートは8000のままです。
 

@@ -6,6 +6,10 @@ services:
       sh -c "uv run --no-sync python manage.py migrate --noinput &&
       uv run --no-sync python manage.py collectstatic --noinput &&
       exec uv run --no-sync gunicorn todo_project.wsgi:application --bind 0.0.0.0:8000 --workers 1 --threads 4"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
       DJANGO_DEBUG: ${DJANGO_DEBUG:-false}
